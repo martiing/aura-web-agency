@@ -81,10 +81,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-line pt-7 sm:flex-row">
-          <p className="font-mono text-xs text-haze/70">
+          <p className="font-mono text-xs text-haze">
             © {year} AURA Web Agency. {t.footer.rights}
           </p>
-          <p className="font-mono text-xs text-haze/70">Bulgaria</p>
+          <p className="font-mono text-xs text-haze">Bulgaria</p>
         </div>
       </div>
     </footer>

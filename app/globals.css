@@ -193,6 +193,31 @@ html.lenis body {
   }
 }
 
+@keyframes aura-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes aura-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+.aura-spin {
+  transform-origin: 50% 50%;
+  animation: aura-rotate 48s linear infinite;
+}
+.aura-breathe {
+  transform-origin: 50% 50%;
+  animation: aura-breathe 7s ease-in-out infinite;
+}
+
 @media (min-width: 768px) {
   .shell {
     padding-inline: 2.5rem;

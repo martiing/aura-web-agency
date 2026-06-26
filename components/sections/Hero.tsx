@@ -1,7 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import Reveal from "@/components/Reveal";
+import StaticAura from "@/components/StaticAura";
 import { useLocale } from "@/lib/i18n";
 import { openIntake } from "@/lib/intake";
 
@@ -11,6 +13,14 @@ const AuraScene = dynamic(() => import("@/components/AuraScene"), {
 
 export default function Hero() {
   const { t } = useLocale();
+  const [use3D, setUse3D] = useState(false);
+
+  useEffect(() => {
+    const ok =
+      window.matchMedia("(min-width: 768px) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setUse3D(ok);
+  }, []);
 
   return (
     <section
@@ -27,7 +37,7 @@ export default function Hero() {
           }}
         />
         <div className="absolute inset-0 opacity-50 md:left-auto md:right-[-6%] md:w-[62%] md:opacity-100">
-          <AuraScene />
+          {use3D ? <AuraScene /> : <StaticAura />}
         </div>
         {/* readability veil on small screens */}
         <div className="absolute inset-0 bg-ink/45 md:hidden" />

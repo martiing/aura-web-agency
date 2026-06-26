@@ -57,7 +57,7 @@ export default function Work() {
                     {t.work.placeholder}
                   </span>
                 </div>
-                <span className="absolute bottom-5 left-6 font-mono text-xs text-haze/60">
+                <span className="absolute bottom-5 left-6 font-mono text-xs text-haze">
                   {slot}
                 </span>
               </div>
