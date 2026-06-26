@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Reveal from "@/components/Reveal";
 import { useLocale } from "@/lib/i18n";
+import { openIntake } from "@/lib/intake";
 
 const AuraScene = dynamic(() => import("@/components/AuraScene"), {
   ssr: false,
@@ -57,9 +58,9 @@ export default function Hero() {
 
           <Reveal delay={360}>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#contact" className="btn btn-primary">
+              <button onClick={() => openIntake()} className="btn btn-primary">
                 {t.hero.ctaPrimary}
-              </a>
+              </button>
               <a href="#work" className="btn btn-ghost">
                 {t.hero.ctaSecondary}
               </a>

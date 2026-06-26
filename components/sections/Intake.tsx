@@ -2,16 +2,10 @@
 
 import Reveal from "@/components/Reveal";
 import { useLocale } from "@/lib/i18n";
+import { openIntake } from "@/lib/intake";
 
 export default function Intake() {
   const { t } = useLocale();
-
-  const pick = (label: string) => {
-    try {
-      window.localStorage.setItem("aura-intake", label);
-    } catch {}
-    window.dispatchEvent(new CustomEvent("aura-intake", { detail: label }));
-  };
 
   return (
     <section className="section">
@@ -34,25 +28,23 @@ export default function Intake() {
               <p className="mx-auto mt-5 max-w-lg text-haze">{t.intake.body}</p>
 
               <div className="mt-9 flex flex-wrap justify-center gap-3">
-                {t.intake.options.map((opt) => (
-                  <a
+                {t.intake.options.map((opt, i) => (
+                  <button
                     key={opt}
-                    href="#contact"
-                    onClick={() => pick(opt)}
+                    onClick={() => openIntake(i)}
                     className="rounded-full border border-line bg-white/[0.02] px-5 py-2.5 text-sm text-starlight transition-all hover:-translate-y-0.5 hover:border-aura/50 hover:bg-aura/10"
                   >
                     {opt}
-                  </a>
+                  </button>
                 ))}
               </div>
 
-              <a
-                href="#contact"
-                onClick={() => pick(t.intake.options[3])}
+              <button
+                onClick={() => openIntake()}
                 className="btn btn-primary mt-10"
               >
                 {t.intake.cta}
-              </a>
+              </button>
             </div>
           </div>
         </Reveal>

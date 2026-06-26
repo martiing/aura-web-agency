@@ -6,6 +6,7 @@ import Work from "@/components/sections/Work";
 import Intake from "@/components/sections/Intake";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
+import IntakeWizard from "@/components/IntakeWizard";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <IntakeWizard />
     </>
   );
 }

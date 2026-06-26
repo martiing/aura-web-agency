@@ -94,6 +94,65 @@ export const content = {
       options: ["New website", "Redesign", "Online store", "Not sure yet"],
       cta: "Start your brief",
     },
+    wizard: {
+      title: "Start your project",
+      stepLabel: "Step",
+      ofLabel: "of",
+      back: "Back",
+      recommendLabel: "Based on your answers, we’d suggest",
+      contactTitle: "How can we reach you?",
+      submit: "Send my brief",
+      successTitle: "All set!",
+      success:
+        "Your brief is ready — we’re opening your email so you can send it. We’ll reply with the right next step.",
+      required: "Please add your name and email.",
+      steps: [
+        {
+          q: "What do you need?",
+          options: [
+            "A new website",
+            "A redesign of my site",
+            "An online store",
+            "Not sure yet",
+          ],
+        },
+        {
+          q: "What kind of business is it?",
+          options: [
+            "Restaurant",
+            "Café or bar",
+            "Salon & beauty",
+            "Studio",
+            "Shop",
+            "Services",
+            "Other",
+          ],
+        },
+        {
+          q: "Where are you right now?",
+          options: [
+            "I don’t have a website yet",
+            "I have one, but it’s outdated",
+            "I have one, it needs specific work",
+          ],
+        },
+        {
+          q: "When would you like to start?",
+          options: [
+            "As soon as possible",
+            "In the next 1–3 months",
+            "Just exploring for now",
+          ],
+        },
+      ],
+      fields: {
+        name: "Your name",
+        business: "Business name",
+        email: "Email",
+        phone: "Phone (optional)",
+        note: "Anything else? (optional)",
+      },
+    },
     contact: {
       eyebrow: "Contact",
       title: "Let’s build it",
@@ -204,6 +263,65 @@ export const content = {
       body: "Изберете къде сте и ще ви насочим към правилното решение. Няколко бързи въпроса — без ангажимент.",
       options: ["Нов уебсайт", "Редизайн", "Онлайн магазин", "Още не съм сигурен"],
       cta: "Започни заявка",
+    },
+    wizard: {
+      title: "Започни проекта",
+      stepLabel: "Стъпка",
+      ofLabel: "от",
+      back: "Назад",
+      recommendLabel: "Според отговорите ви бихме предложили",
+      contactTitle: "Как да се свържем с вас?",
+      submit: "Изпрати заявката",
+      successTitle: "Готово!",
+      success:
+        "Заявката ви е готова — отваряме имейла ви, за да я изпратите. Ще отговорим с правилната следваща стъпка.",
+      required: "Моля, добавете име и имейл.",
+      steps: [
+        {
+          q: "Какво ви трябва?",
+          options: [
+            "Нов уебсайт",
+            "Редизайн на сайта ми",
+            "Онлайн магазин",
+            "Още не съм сигурен",
+          ],
+        },
+        {
+          q: "Какъв е вашият бизнес?",
+          options: [
+            "Ресторант",
+            "Кафе или бар",
+            "Салон и красота",
+            "Студио",
+            "Магазин",
+            "Услуги",
+            "Друго",
+          ],
+        },
+        {
+          q: "Къде сте в момента?",
+          options: [
+            "Още нямам сайт",
+            "Имам, но е остарял",
+            "Имам, но трябва конкретна работа",
+          ],
+        },
+        {
+          q: "Кога искате да започнете?",
+          options: [
+            "Възможно най-скоро",
+            "През следващите 1–3 месеца",
+            "Засега само проучвам",
+          ],
+        },
+      ],
+      fields: {
+        name: "Вашето име",
+        business: "Име на бизнеса",
+        email: "Имейл",
+        phone: "Телефон (по избор)",
+        note: "Нещо друго? (по избор)",
+      },
     },
     contact: {
       eyebrow: "Контакт",

@@ -18,6 +18,7 @@ export default function SmoothScroll({
       wheelMultiplier: 1,
       touchMultiplier: 1.5,
     });
+    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
 
     let raf = 0;
     const loop = (time: number) => {
@@ -44,6 +45,7 @@ export default function SmoothScroll({
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
+      (window as Window & { __lenis?: Lenis }).__lenis = undefined;
       lenis.destroy();
     };
   }, []);

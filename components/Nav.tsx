@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AuraLogo } from "@/components/LogoMark";
 import { useLocale } from "@/lib/i18n";
+import { openIntake } from "@/lib/intake";
 
 export default function Nav() {
   const { t, locale, toggle } = useLocale();
@@ -57,9 +58,12 @@ export default function Nav() {
               <span className="opacity-30">/</span>
               <span className={locale === "en" ? "text-aura-bright" : ""}>EN</span>
             </button>
-            <a href="#contact" className="btn btn-primary hidden px-5 py-2 text-sm sm:inline-flex">
+            <button
+              onClick={() => openIntake()}
+              className="btn btn-primary hidden px-5 py-2 text-sm sm:inline-flex"
+            >
               {t.nav.cta}
-            </a>
+            </button>
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label="Menu"
@@ -99,13 +103,15 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
+            <button
+              onClick={() => {
+                setOpen(false);
+                openIntake();
+              }}
               className="btn btn-primary mt-1 w-full"
             >
               {t.nav.cta}
-            </a>
+            </button>
           </div>
         )}
       </div>
